@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h1>Edificio Inteligente</h1>
+
+<button onclick="cambiar('encendidas')">Encender</button>
+<button onclick="cambiar('apagadas')">Apagar</button>
+
+<p id="estado"></p>
+
+<script>
+const token = localStorage.getItem("token");
+
+async function cambiar(valor) {
+    await fetch('http://localhost:3000/luces', {
+        method: 'POST',
+        headers: {
+            'Content-Type':'application/json',
+            'Authorization': token
+        },
+        body: JSON.stringify({ estado: valor })
+    });
+    cargar();
+}
+
+async function cargar() {
+    const res = await fetch('http://localhost:3000/luces', {
+        headers: { 'Authorization': token }
+    });
+    const data = await res.json();
+    estado.innerText = data.estado;
+}
+
+cargar();
+</script>
+
+</body>
+</html>
